@@ -5,3 +5,5 @@
 *.drawio.dtmp
 
 **/*.quarto_ipynb
+
+.ruff_cache/

@@ -1,0 +1,26 @@
+flowchart TD
+    CODE["GitHub <br> data-pipelines"]
+    CI["GitHub Actions<br/>Test & Build"]
+    REG["Artifact Registry"]
+
+    CODE --> CI --> REG
+
+    subgraph PLATFORM["GitHub · data-platform"]
+        DEV["dev/"]
+        PROD["prod/"]
+        DEV -->|promotion PR| PROD
+    end
+
+    CI -->|PR| DEV
+
+    PLATFORM --> TF["Terraform"]
+    PLATFORM --> ARGO["Argo CD"]
+
+    TF --> GCP["GCP · Infraestructura"]
+    ARGO --> K8S["GKE · Airbyte + Airflow"]
+    REG --> K8S
+
+    class CI,TF purple
+    class ARGO orange
+    class DEV blue
+    class PROD green

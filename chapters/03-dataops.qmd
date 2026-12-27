@@ -1,0 +1,19 @@
+::: {.page .diagram}
+::: {.copy}
+## DataOps
+
+After deployment, dbt validates incoming records.
+
+Invalid records go to quarantine. The quality gate considers both quarantined records and test results from staging.
+
+**Passed:** Publish marts and ML features.
+
+**Warning:** Publish and send an alert.
+
+**Failed:** Block publication and send an alert.
+:::
+
+::: {.figure-box}
+![](diagrams/exports/dataops.png){width=6in fig-align="center" fig-alt="Quarantine and dbt tests feed the quality gate. Passing publishes marts and features, warnings publish with an alert, and failures block publication and alert."}
+:::
+:::

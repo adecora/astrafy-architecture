@@ -1,0 +1,34 @@
+flowchart TD
+    PR["Pull Request"]
+    CI["CI <br> Unit & Integration Tests"]
+    DEPLOY["Deploy Pipeline"]
+
+    PR --> CI -->|Passed| DEPLOY
+
+    subgraph BQ["BigQuery <br> Data Quality"]
+        RAW[("RAW")]
+        VAL["dbt <br> Validation"]
+        STG[("STAGING")]
+        Q[("QUARANTINE")]
+        DQ["dbt-expectations"]
+        GATE{"Quality Gate"}
+
+        RAW --> VAL
+        VAL -->|Valid| STG
+        VAL -->|Invalid| Q
+        Q -->GATE
+
+        STG --> DQ --> GATE
+        GATE -->|Passed| PUB[("MARTS / FEATURES")]
+        GATE -->|Warning| PUB[("MARTS / FEATURES")]
+    end
+
+    DEPLOY --> RAW
+    GATE -->|Failed| BLOCK["Block Publication"]
+    GATE -->|Warning| ALERT["Alert"]
+    BLOCK --> ALERT
+
+    class PR,CI purple
+    class VAL,DQ orange
+    class Q,ALERT,BLOCK red
+    class PUB green

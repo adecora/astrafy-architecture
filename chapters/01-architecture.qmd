@@ -1,0 +1,30 @@
+::: {.page .diagram}
+::: {.copy}
+## Architecture
+
+Source systems feed BigQuery through Airbyte.
+
+Airflow orchestrates ingestion and dbt transformations for BI and machine learning.
+
+::: {.source-note}
+The design builds on @modern_data_stack.
+:::
+:::
+
+::: {.figure-box}
+![](diagrams/exports/architecture.png){width=6in fig-align="center" fig-alt="Source systems feed BigQuery through Airbyte; Airflow orchestrates ingestion and dbt transformations for BI and machine learning."}
+:::
+:::
+
+::: {.page .ingestion}
+## Data Ingestion
+
+| Source | Extraction Mode | Replication Method |
+| --- | --- | --- |
+| [Postgres](http://docs.airbyte.com/integrations/sources/postgres) | Full refresh / Incremental | CDC / xmin / Cursor |
+| [MySQL](https://docs.airbyte.com/integrations/sources/mysql) | Full refresh / Incremental | CDC / Cursor |
+| [MongoDB](https://docs.airbyte.com/integrations/sources/mongodb) | Full refresh / Incremental | Change Streams) |
+| [Salesforce](https://docs.airbyte.com/integrations/sources/salesforce) | Full refresh / Incremental | Cursor-based API |
+| [SAP HANA](https://docs.airbyte.com/integrations/enterprise-connectors/source-sap-hana) | Full refresh / Incremental | Trigger-based CDC / Cursor |
+| [SurveyMonkey](https://docs.airbyte.com/integrations/sources/surveymonkey) | Full refresh (all) / Incremental (surveys, responses) ) | API |
+:::

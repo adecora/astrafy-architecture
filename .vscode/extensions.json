@@ -1,6 +1,7 @@
 {
     "recommendations": [
         "quarto.quarto",
-        "hediet.vscode-drawio"
+        "hediet.vscode-drawio",
+        "vstirbu.vscode-mermaid-preview"
     ]
 }

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>$pagetitle$</title>
+<meta name="author" content="$author-meta$">
+<meta name="subject" content="$subject$">
+<meta name="keywords" content="$for(keywords)$$keywords$$sep$, $endfor$">
+<style>
+@page {size: A4 landscape; margin: 0}
+* {box-sizing: border-box; print-color-adjust: exact}
+body {margin: 0; font: 12pt "Liberation Sans", sans-serif; color: #181818}
+.page {width: 296.8mm; height: 209.8mm; position: relative; break-before: page; padding: 13mm 16mm 26mm}
+@media screen {
+  body {background: #eee}
+  .page {background: white; margin: 1em auto}
+}
+header, footer, nav {font: 10pt "Liberation Mono", monospace; color: #222}
+header, footer {display: flex; justify-content: space-between; align-items: center}
+header {border-bottom: 2px solid #171717; padding-bottom: 4mm}
+footer {position: absolute; bottom: 10mm; left: 16mm; right: 16mm; border-top: 1px solid #aaa; padding-top: 3mm}
+h1, h2, p {margin: 0}
+h1, h2 {font-weight: 400; letter-spacing: -1.6pt}
+h1 {font-size: 53pt; line-height: 1.04; width: 220mm}
+h2 {font-size: 30pt; margin-top: 8mm}
+.hero {position: absolute; top: 48mm; left: 16mm}
+.hero p {margin-bottom: 8mm; font: 13pt "Liberation Mono", monospace}
+nav {position: absolute; bottom: 32mm; display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 24mm; width: 264mm}
+nav span {padding-top: 3mm; border-top: 1px solid #999}
+b {margin-right: 3mm; color: #404040}
+.diagram h2 {width: 74mm}
+.diagram .figure-box {position: absolute; top: 34mm; left: 94mm; width: 186mm; height: 145mm; display: flex; align-items: center; justify-content: center}
+.diagram img {width: auto!important; max-width: 186mm; max-height: 144mm}
+.copy {width: 68mm}
+.copy p {font-size: 11pt; line-height: 1.5; margin-top: 7mm; color: #333}
+.source-note {position: absolute; bottom: 27mm; width: 68mm; border-top: 1px solid #aaa; padding-top: 3mm}
+.source-note p {margin: 0; font-size: 10pt; line-height: 1.45; color: #444}
+.source-note a {font-weight: bold; color: #181818}
+#refs {margin-top: 12mm; border-bottom: 1px solid #bbb}
+.csl-entry {position: relative; border-top: 1px solid #bbb; padding: 7mm 50mm 7mm 0; font: 10pt/1.5 "Liberation Mono", monospace; color: #555; overflow-wrap: anywhere}
+.csl-entry > span {display: block; margin: 2mm 0; font: 17pt/1.3 "Liberation Sans", sans-serif; color: #181818}
+.csl-entry > a {font: 10.5pt "Liberation Sans", sans-serif}
+.backlinks {position: absolute; top: 7mm; right: 0; text-align: right}
+.backlinks a {display: block; margin-bottom: 2mm}
+a {color: #404040; text-underline-offset: 2px}
+h2 span {margin-right: 5mm; color: #404040}
+table {width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 5mm; font-size: 11pt; line-height: 1.26}
+.ingestion table {table-layout: auto}
+.ingestion :is(td, th):last-child {white-space: nowrap}
+td, th {padding: 3mm 2.8mm; vertical-align: top; text-align: left; border-bottom: 1px solid #d5dfe6}
+th {border-block: 1.5px solid black}
+code {font-size: 9.5pt}
+.repositories {display: grid; grid-template-columns: repeat(2, 1fr); gap: 12mm; margin-top: 5mm}
+.repository {border-top: 1px solid #999; padding-top: 3mm}
+.repository h3 {margin: 0 0 1mm; font: bold 13pt "Liberation Mono", monospace}
+.repository p {font-size: 10pt; line-height: 1.35; color: #444}
+.repository pre {
+  margin: 2mm 0;
+  padding: 2.5mm 4mm;
+  background: #f5f7f9;
+  border-left: 2px solid #8796a6;
+  border-radius: 0 2mm 2mm 0;
+  color: #233344;
+  font: 9pt/1.12 "Liberation Mono", monospace;
+}
+.repository pre code {font: inherit}
+.repository pre + p {font-size: 9.5pt; line-height: 1.3}
+.repository p code {background: #edf0f3; padding: 0.1em 0.3em; border-radius: 2px}
+</style>
+</head>
+<body>
+$body$
+<template id="page-chrome">
+  <header><span>$title$</span><span>$running-header$</span></header>
+  <footer><span>$author-meta$</span><span class="counter"></span></footer>
+</template>
+<script>
+const pages = document.querySelectorAll('.page');
+const number = n => String(n).padStart(2, '0');
+let sectionNumber = 0;
+pages.forEach((page, i) => {
+  const chrome = document.getElementById('page-chrome').content.cloneNode(true);
+  chrome.querySelector('.counter').textContent = number(i+1) + ' / ' + number(pages.length);
+  page.prepend(chrome.querySelector('header'));
+  page.append(chrome);
+  const heading = page.querySelector('h2');
+  if (!heading) return;
+  const id = number(++sectionNumber);
+  const item = document.createElement('span');
+  item.textContent = heading.textContent;
+  item.insertAdjacentHTML('afterbegin', '<b>' + id + '</b>');
+  document.querySelector('.cover nav')?.append(item);
+  heading.insertAdjacentHTML('afterbegin', '<span>' + id + '</span>');
+});
+// Keep Pandoc's citation targets and add a way back to each citing page.
+pages.forEach((page, i) => {
+  const linked = new Set();
+  page.querySelectorAll('.source-note .citation').forEach((cite, n) => {
+    const links = cite.querySelectorAll('a[href^="#ref-"]');
+    if (links.length === 1 && !cite.dataset.cites.includes(' ')) {
+      const link = links[0];
+      link.textContent = cite.textContent;
+      cite.replaceChildren(link);
+    }
+    cite.id = 'source-' + i + '-' + n;
+    for (const link of links) {
+      const entry = document.getElementById(link.hash.slice(1));
+      if (!entry || linked.has(entry)) continue;
+      linked.add(entry);
+      let back = entry.querySelector('.backlinks');
+      if (!back) {
+        back = document.createElement('div');
+        back.className = 'backlinks';
+        entry.append(back);
+      }
+      const anchor = document.createElement('a');
+      anchor.href = '#' + cite.id;
+      anchor.textContent = 'Back to page ' + number(i+1);
+      back.append(anchor);
+    }
+  });
+});
+</script>
+</body>
+</html>

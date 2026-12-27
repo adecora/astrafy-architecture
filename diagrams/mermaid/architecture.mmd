@@ -1,0 +1,33 @@
+flowchart TD
+    AF["Airflow <br> Orchestration"]
+    SRC["Source Systems"]
+    AB["Airbyte <br> Extract & Load"]
+    DBT["dbt <br> Transform"]
+
+    AF -.-> AB
+    AF -.-> DBT
+
+    SRC --> AB
+
+    subgraph BQ["BigQuery <br> Data Warehouse"]
+        RAW[("RAW")]
+        STG[("STAGING")]
+        INT[("INTERMEDIATE")]
+        MART[("DATA MARTS")]
+        FEAT[("ML FEATURES")]
+
+        RAW --> STG --> INT
+        INT --> MART
+        INT --> FEAT
+    end
+
+    AB --> RAW
+    DBT -.-> BQ
+
+    MART --> BI["Business Intelligence <br> Metabase"]
+    FEAT --> ML["Machine Learning <br> Vertex AI"]
+
+    class AF purple
+    class AB,RAW blue
+    class DBT orange
+    class MART,FEAT green

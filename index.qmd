@@ -1,0 +1,30 @@
+---
+title: "THC: Design Challenge"
+subtitle: "Analytics architecture on Google Cloud"
+author-meta: "Alejandro de Cora"
+subject: "Hi folks! Check out my CV: https://alejandrodecora.es/cv"
+running-header: "Google Cloud"
+---
+
+::: {.page .cover}
+::: {.hero}
+{{< meta title >}}
+
+# {{< meta subtitle >}}
+:::
+
+<nav></nav>
+:::
+
+{{< include chapters/01-architecture.qmd >}}
+
+{{< include chapters/02-gitops.qmd >}}
+
+{{< include chapters/03-dataops.qmd >}}
+
+::: {.page}
+## References
+
+::: {#refs}
+:::
+:::

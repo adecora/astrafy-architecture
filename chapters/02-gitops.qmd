@@ -1,0 +1,99 @@
+
+::: {.page .diagram}
+::: {.copy}
+## GitOps
+
+GitHub Actions builds the pipeline artifacts.
+
+Terraform provisions the infrastructure, and Argo CD deploys Airbyte and Airflow to GKE.
+
+::: {.source-note}
+For Terraform root modules, see @gcp_terraform_root_modules.
+:::
+:::
+
+::: {.figure-box}
+![](diagrams/exports/gitops.png){width=6in fig-align="center" fig-alt="GitOps workflow from GitHub and GitHub Actions to Terraform, Argo CD, Google Cloud, and GKE."}
+:::
+:::
+
+::: {.page .scaffold}
+## Repository scaffolding
+
+::: {.repositories}
+::: {.repository}
+### data-platform/
+
+Infrastructure, deployments and Airbyte connections.
+
+```
+├── terraform/
+│   ├── modules/
+│   │   ├── bigquery/
+│   │   ├── gke/
+│   │   └── iam/
+│   ├── shared/
+│   │   ├── artifact_registry.tf
+│   │   └── backend.tf
+│   └── environments/{dev,prod}/
+│       ├── main.tf
+│       ├── backend.tf
+│       └── terraform.tfvars
+├── gitops/
+│   ├── bootstrap/{dev,prod}.yaml
+│   └── environments/{dev,prod}/
+│       ├── airflow.yaml
+│       └── airbyte.yaml
+├── airbyte/{dev,prod}/
+│   ├── sources.tf
+│   ├── destinations.tf
+│   ├── connections.tf
+│   └── backend.tf
+├── .github/
+│   ├── CODEOWNERS
+│   └── workflows/
+│       ├── terraform-plan.yml
+│       ├── terraform-apply.yml
+│       └── airbyte-config.yml
+├── .gitignore
+└── README.md
+```
+
+**Environments.** `{dev,prod}` stands for separate `dev` and `prod` paths.
+Keep credentials out of version control and supply them at runtime.
+:::
+
+::: {.repository}
+### data-pipelines/
+
+Airflow DAGs, dbt models, tests and build instructions.
+
+```
+├── airflow/
+│   ├── dags/
+│   │   └── sales_pipeline.py
+│   └── tests/
+│       └── test_dags.py
+├── dbt/
+│   ├── models/
+│   │   ├── staging/
+│   │   ├── intermediate/
+│   │   ├── quarantine/
+│   │   ├── marts/
+│   │   └── features/
+│   ├── tests/
+│   ├── dbt_project.yml
+│   ├── profiles.yml.example
+│   └── packages.yml
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── Dockerfile
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+:::
+:::
+:::

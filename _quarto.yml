@@ -1,0 +1,16 @@
+project:
+  type: default
+  render: [index.qmd]
+  output-dir: output
+  post-render: python3 scripts/print_report.py
+
+format:
+  html:
+    theme: none
+    template: assets/styles/minimal.html
+    embed-resources: true
+    section-divs: false
+    anchor-sections: false
+
+bibliography: references.bib
+link-citations: true
