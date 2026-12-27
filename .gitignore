@@ -1,0 +1,7 @@
+/.quarto/
+/output/
+/index_files/
+*.drawio.bkp
+*.drawio.dtmp
+
+**/*.quarto_ipynb
